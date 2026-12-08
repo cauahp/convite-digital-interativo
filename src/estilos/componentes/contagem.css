@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Seção de Contagem Regressiva
+   ========================================================================== */
+
+.contagem {
+  margin: 32px 0 20px;
+}
+
+.contagem__cartao {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  background-color: var(--superficie-cartao);
+  padding: 24px 16px;
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra-cartao);
+  text-align: center;
+  border: 2px solid rgba(152, 167, 232, .5);
+}
+
+.contagem__titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+  font-weight: 800;
+  color: var(--cor-azul-royal);
+  margin: 0;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.contagem__relogio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr) 8px minmax(0, 1fr) 8px minmax(0, 1fr);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1.5vw, 8px);
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+.contagem__unidade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--superficie-campo);
+  border-radius: var(--raio-p);
+  justify-content: center;
+  padding: 10px 4px;
+  min-width: 0;
+  min-height: 74px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(152, 167, 232, 0.3);
+}
+
+.contagem__numero {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.45rem, 6vw, 1.85rem);
+  font-weight: 800;
+  color: var(--cor-vermelho-coral);
+  line-height: 1;
+}
+
+.contagem__rotulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #7A6357;
+  margin-top: 4px;
+}
+
+.contagem__separador {
+  display: grid;
+  place-items: center;
+  /* Compensa a legenda abaixo dos números, mantendo os dois-pontos na linha numérica. */
+  transform: translateY(-11px);
+  line-height: 1;
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--cor-amarelo-sol);
+}
+
+.contagem__estado {
+  margin-top: 18px;
+  padding: 12px;
+  background-color: #FFF8E1;
+  border-radius: var(--raio-p);
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cor-vermelho-coral);
+  border: 2px dashed var(--cor-amarelo-sol);
+  animation: pulso-selo 2s infinite ease-in-out;
+}

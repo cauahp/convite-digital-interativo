@@ -1,0 +1,67 @@
+/* Rodapé */
+.rodape {
+  text-align: center;
+  margin-top: 36px;
+  padding: 24px 16px;
+}
+
+.rodape__texto {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cor-texto-terra);
+  margin-bottom: 6px;
+}
+
+.rodape__assinatura {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cor-vermelho-coral);
+}
+
+/* Créditos discretos sobre o fundo contínuo do convite. */
+.rodape__creditos {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(94, 58, 43, .14);
+}
+.rodape__autor {
+  margin-inline: auto;
+  max-width: 32ch;
+  color: var(--cor-texto-terra);
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+.rodape__nome-autor {
+  display: block;
+  font-weight: 800;
+  text-align: center;
+}
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.rodape__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(152, 167, 232, .35);
+  border-radius: var(--raio-completo);
+  background: rgba(255, 253, 246, .5);
+  color: var(--cor-texto-terra);
+  font-size: .8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+.rodape__icone-link { width: 16px; height: 16px; flex-shrink: 0; }
+.rodape__link:focus-visible { outline: 3px solid var(--cor-azul-royal); outline-offset: 3px; }
+@media (hover: hover) {
+  .rodape__link:hover { background: rgba(255, 253, 246, .85); border-color: var(--cor-lilas-suave); }
+}

@@ -1,0 +1,52 @@
+/* Pequenos intervalos festivos, sem fundo próprio ou interferência no toque. */
+.divisor-secao {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  height: 58px;
+  margin: 8px 0 28px;
+  pointer-events: none;
+}
+.divisor-secao::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(86%, 290px);
+  height: 100px;
+  border-radius: 43% 57% 61% 39% / 55% 37% 63% 45%;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(247, 208, 70, .25), transparent 68%),
+    radial-gradient(ellipse at 70% 50%, rgba(120, 201, 154, .3), transparent 68%);
+  transform: rotate(-5deg);
+}
+.divisor-secao::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  width: 180px;
+  border-top: 2px dotted rgba(139, 49, 45, .18);
+}
+.divisor-secao--lilas::before {
+  background:
+    radial-gradient(ellipse at 25% 50%, rgba(152, 167, 232, .3), transparent 68%),
+    radial-gradient(ellipse at 75% 50%, rgba(249, 178, 143, .3), transparent 68%);
+}
+.divisor-secao--bandeirolas { gap: 7px; }
+.divisor-secao--bandeirolas::after {
+  top: calc(50% - 18px);
+  width: 162px;
+  border-top-style: solid;
+  transform: rotate(-4deg);
+}
+.divisor-secao__bandeira { width: 23px; height: 28px; background: var(--cor-vermelho-coral); clip-path: polygon(0 0, 100% 0, 50% 100%); transform: rotate(-4deg); }
+.divisor-secao__bandeira:nth-child(2) { background: var(--cor-amarelo-sol); transform: translateY(-2px) rotate(-4deg); }
+.divisor-secao__bandeira:nth-child(3) { background: var(--cor-azul-royal); transform: translateY(-4px) rotate(-4deg); }
+.divisor-secao__bandeira:nth-child(4) { background: var(--cor-verde-menta); transform: translateY(-6px) rotate(-4deg); }
+.divisor-secao__bandeira:nth-child(5) { background: var(--cor-lilas-suave); transform: translateY(-8px) rotate(-4deg); }
+@media (min-width: 480px) {
+  .divisor-secao { height: 66px; }
+}

@@ -1,0 +1,118 @@
+/* Composição original: coordenadas proporcionais ao SVG de 297,75 × 419,25. */
+.capa {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% + 32px);
+  margin: 0 -16px 32px;
+  aspect-ratio: 297.75 / 419.25;
+  overflow: hidden;
+  background: transparent;
+  color: var(--cor-tinta-convite);
+}
+.capa__arte {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.capa__arte--confetes {
+  z-index: -2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 82%, transparent 100%);
+}
+.capa__arte--aquarela {
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 83%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 83%, transparent 100%);
+}
+.capa__abertura,
+.capa__nome,
+.capa__fechamento,
+.capa__celebracao,
+.capa__idade,
+.capa__bandeirola {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.capa__abertura { transform-origin: 50% 13%; }
+.capa__nome { transform-origin: 50% 22%; }
+.capa__fechamento { transform-origin: 50% 29%; }
+.capa__celebracao { transform-origin: 50% 40%; }
+.capa__idade { transform-origin: 50% 47%; }
+.capa__bandeirola--esquerda { transform-origin: 0 9%; }
+.capa__bandeirola--direita { transform-origin: 100% 9%; }
+
+/* Dados em HTML, editáveis e legíveis por tecnologias assistivas. */
+.capa__detalhes {
+  position: absolute;
+  z-index: 2;
+  top: 57.2%;
+  left: 22%;
+  display: grid;
+  grid-template-columns: .85fr 1.8fr .8fr;
+  align-items: center;
+  width: 56%;
+  padding: 5px 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--fonte-evento);
+  text-align: center;
+}
+.capa__item-detalhe { min-width: 0; padding: 0 4px; }
+.capa__item-detalhe + .capa__item-detalhe { border-left: 1px solid var(--cor-tinta-convite); }
+.capa__valor-detalhe {
+  display: block;
+  font-size: clamp(1rem, 4.9vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: .3px;
+}
+.capa__subtitulo-detalhe { display: block; margin-top: 2px; font-size: clamp(.45rem, 1.7vw, .5rem); }
+.capa__endereco {
+  grid-column: 1 / -1;
+  margin-top: 7px;
+  font-size: clamp(.68rem, 3.1vw, .94rem);
+  font-weight: 500;
+  letter-spacing: .6px;
+  white-space: nowrap;
+}
+
+/* Posições proporcionais aos limites das camadas originais. */
+.capa__animal {
+  position: absolute;
+  z-index: 3;
+  transform-origin: 50% 95%;
+  transition: scale 250ms ease, rotate 250ms ease;
+}
+.capa__animal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform var(--transicao-suave), filter var(--transicao-suave);
+}
+.capa__animal--girafa { left: 65.827%; top: 28.384%; width: 34.257%; height: 33.393%; --atraso: 900ms; }
+.capa__animal--tartaruga { left: 0; top: 42.457%; width: 27.54%; height: 27.907%; --atraso: 1020ms; }
+.capa__animal--leao { left: 0; top: 71.08%; width: 40.638%; height: 28.86%; --atraso: 1150ms; }
+.capa__animal--urso { left: 37.28%; top: 69.41%; width: 33.585%; height: 30.53%; --atraso: 1270ms; }
+.capa__animal--lhama { left: 64.15%; top: 66.79%; width: 35.936%; height: 33.154%; --atraso: 1390ms; }
+
+.oculto-visualmente {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 359px) {
+  .capa__detalhes { left: 21%; width: 58%; }
+  .capa__item-detalhe { padding-inline: 2px; }
+}

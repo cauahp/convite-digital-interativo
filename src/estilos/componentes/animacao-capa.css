@@ -1,0 +1,86 @@
+/* Animações usam opacity e transform, sem recalcular o layout a cada quadro. */
+.capa__confetes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px);
+  mask-image: linear-gradient(to bottom, transparent, #000 32px);
+}
+.capa__peca-confete {
+  position: absolute;
+  top: -5%;
+  left: 0;
+  width: 5px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--cor-vermelho-coral);
+  opacity: 0;
+}
+/* Posições explícitas para compatibilidade entre navegadores. */
+.capa__peca-confete:nth-child(6n + 1) { left: 3%; background: var(--cor-vermelho-coral); }
+.capa__peca-confete:nth-child(6n + 2) { left: 17%; background: var(--cor-azul-royal); border-radius: 50%; }
+.capa__peca-confete:nth-child(6n + 3) { left: 36%; background: var(--cor-amarelo-sol); }
+.capa__peca-confete:nth-child(6n + 4) { left: 63%; background: var(--cor-lilas-suave); border-radius: 50%; }
+.capa__peca-confete:nth-child(6n + 5) { left: 81%; background: var(--cor-laranja-cenoura); }
+.capa__peca-confete:nth-child(6n) { left: 96%; background: var(--cor-verde-menta); }
+.capa--animada .capa__peca-confete {
+  animation: capa-confete-cair calc(12s + var(--indice) * .45s) linear calc(var(--indice) * -1.3s) infinite;
+}
+.capa--animada .capa__bandeirola--esquerda {
+  animation: capa-cortina-entrar var(--tempo-entrada) var(--curva-suave) both,
+    capa-bandeirola-esquerda 5.3s ease-in-out var(--tempo-entrada) infinite alternate;
+}
+.capa--animada .capa__bandeirola--direita {
+  animation: capa-cortina-entrar var(--tempo-entrada) var(--curva-suave) 100ms both,
+    capa-bandeirola-direita 5.7s ease-in-out 900ms infinite alternate;
+}
+.capa--animada .capa__abertura { animation: capa-subir 700ms var(--curva-suave) 120ms both; }
+.capa--animada .capa__nome { animation: capa-nome-salto 1100ms var(--curva-suave) 220ms both; }
+.capa--animada .capa__fechamento { animation: capa-subir 700ms var(--curva-suave) 390ms both; }
+.capa--animada .capa__celebracao { animation: capa-subir 700ms var(--curva-suave) 520ms both; }
+.capa--animada .capa__idade { animation: capa-nome-salto 950ms var(--curva-suave) 640ms both; }
+.capa--animada .capa__detalhes { animation: capa-subir 850ms var(--curva-suave) 790ms both; }
+.capa--animada .capa__animal { animation: capa-subir 1000ms var(--curva-suave) var(--atraso) both; }
+.capa--animada .capa__animal img { animation: capa-animal-respirar 6s ease-in-out calc(var(--atraso) + 1s) infinite; }
+.capa--animada .capa__animal--girafa img,
+.capa--animada .capa__animal--urso img { animation-direction: reverse; }
+
+@keyframes capa-subir {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes capa-nome-salto {
+  0% { opacity: 0; transform: translateY(14px) scale(.78); }
+  48% { opacity: 1; transform: translateY(-5px) scale(1.055); }
+  72% { transform: translateY(2px) scale(.98); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes capa-cortina-entrar {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes capa-bandeirola-esquerda { from { transform: rotate(-.7deg); } to { transform: rotate(1deg); } }
+@keyframes capa-bandeirola-direita { from { transform: rotate(.7deg); } to { transform: rotate(-1deg); } }
+@keyframes capa-animal-respirar { 0%, 100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-3px) rotate(.4deg); } }
+@keyframes capa-confete-cair {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+  8%, 85% { opacity: .38; }
+  100% { opacity: 0; transform: translate3d(18px, 720px, 0) rotate(320deg); }
+}
+.capa--pausada *, .capa--pausada *::before { animation-play-state: paused !important; }
+@media (hover: hover) and (pointer: fine) {
+  .capa__animal:hover { scale: 1.045; rotate: -2deg; transition: scale 250ms ease, rotate 250ms ease; }
+  .botao:hover, .contador__botao:hover { transform: translateY(-3px) scale(1.015); filter: brightness(1.04); }
+}
+.capa__animal:active { scale: .97; rotate: 1deg; }
+.botao:focus-visible, .contador__botao:focus-visible, .abertura__botao:focus-visible { outline: 3px solid var(--cor-azul-royal); outline-offset: 4px; }
+.capa--movimento-reduzido *, .capa--movimento-reduzido *::before { animation: none !important; transition: none !important; }
+.capa--movimento-reduzido .capa__confetes { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .capa *, .capa *::before { animation: none !important; transition: none !important; }
+  .capa__confetes { display: none; }
+  .capa__animal:hover, .capa__animal:active { scale: none; rotate: none; }
+  .botao:hover, .contador__botao:hover { transform: none; }
+}

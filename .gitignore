@@ -1,0 +1,35 @@
+# Dependências e relatórios de testes
+node_modules/
+/coverage/
+.nyc_output/
+
+# Saídas de build e caches
+/dist/
+/build/
+/.cache/
+/.parcel-cache/
+
+# Capturas, perfis de navegador e arquivos temporários de desenvolvimento
+/tmp/
+/temp/
+*.tmp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Configuração local e segredos (exemplos podem ser versionados)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Preferências pessoais de editores e arquivos do sistema
+/.idea/
+/.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

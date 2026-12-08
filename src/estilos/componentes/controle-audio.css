@@ -1,0 +1,24 @@
+.controle-audio {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid rgba(152, 167, 232, .5);
+  border-radius: var(--raio-completo);
+  background: rgba(255, 253, 246, .95);
+  box-shadow: var(--sombra-m);
+  color: var(--cor-texto-terra);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--transicao-rapida), box-shadow var(--transicao-rapida);
+}
+.controle-audio[hidden] { display: none; }
+.controle-audio__icone { font-size: 1.25rem; line-height: 1; }
+.controle-audio:active { transform: scale(.94); }
+.controle-audio:focus-visible { outline: 3px solid var(--cor-azul-royal); outline-offset: 4px; }
+.controle-audio:disabled { cursor: wait; opacity: .6; }
+@media (hover: hover) { .controle-audio:hover { box-shadow: var(--sombra-g); } }

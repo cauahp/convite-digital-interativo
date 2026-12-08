@@ -1,0 +1,21 @@
+{
+  "name": "convite-digital-interativo",
+  "version": "1.0.0",
+  "description": "Convite digital interativo em Vanilla JS modular (versão demonstrativa para portfólio)",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/servidor.mjs",
+    "start": "node scripts/servidor.mjs",
+    "test": "node --test testes/**/*.test.js"
+  },
+  "keywords": [
+    "javascript",
+    "html5",
+    "css3",
+    "canvas",
+    "python",
+    "convite-digital"
+  ],
+  "author": "Cauã Herculano Pereira",
+  "license": "MIT"
+}
